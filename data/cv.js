@@ -2,6 +2,7 @@
  * CV content, rendered on cv.html.
  *
  * Each section is one of:
+ *   { title, summary }
  *   { title, entries: [{ title, org, location, dates, summary, highlights }] }
  *   { title, publications: true }   (pulls from data/publications.js)
  *   { title, skills: [{ name, items }] }
@@ -13,133 +14,146 @@ window.CV = {
 
   sections: [
     {
+      title: "Research Interests",
+      summary:
+        "Robot learning, visual navigation, spatial intelligence, 3D computer vision, foundation models for robotics, and reinforcement learning.",
+    },
+    {
       title: "Education",
       entries: [
         {
-          title: "B.Tech + MS by Research, Dual Degree (CSD)",
+          title: "B.Tech in Computer Science and MS by Research in Computer Science (CSD)",
           org: '<a href="https://www.iiit.ac.in/">International Institute of Information Technology, Hyderabad</a>',
-          location: "Hyderabad, India",
-          dates: "Aug 2023 – May 2028",
-          highlights: [
-            "<strong>CGPA: 8.04 / 10</strong>",
-            "Currently in the 4th year (semester 7). Expected graduation May 2028.",
-          ],
-        },
-      ],
-    },
-    {
-      title: "Experience",
-      entries: [
-        {
-          title: "Undergraduate Researcher",
-          org: '<a href="https://robotics.iiit.ac.in/">Robotics Research Center (RRC), IIIT Hyderabad</a>',
-          location: "Hyderabad, India",
-          dates: "May 2024 – present",
-          summary:
-            "Advisor: Prof. K. Madhava Krishna. Collaborator: Prof. Sourav Garg. Robotic perception, 3D vision, and planning &amp; navigation.",
-          highlights: [
-            "<strong>Plann3r: 3D-grounded planning costs (CoRL 2026, first author).</strong> Fine-tuned VGGT with a new prediction head that outputs goal-conditioned geodesic costmaps for navigation from single-camera RGB input; evaluated on HM3D scenes.",
-            "Designed and ran the Plann3r rebuttal experiments, including a loop-closure extension addressing single-traversal assumptions, retrieval-noise sweeps, and bootstrap confidence intervals.",
-            "<strong>PixelLoop: pixel-level loop closures (IROS 2026).</strong> Co-developed a loop-detection pipeline that adds pixel-level loop closures to topological navigation methods such as MASt3R-Nav, and ran its benchmark evaluation.",
-            "<strong>Ongoing.</strong> Topological navigation, visual place recognition (VPR), and RGB-only last-mile docking for mobile robots.",
-            "<strong>Deep-learning-based visual servoing (Summer 2024).</strong> Revived legacy codebases for the lab's RTVS and Imagine2Servo methods and built a benchmark evaluating them across varying viewpoint angles and query-to-goal distances.",
-          ],
+          dates: "Aug 2023 – May 2028 (expected)",
+          summary: "<strong>CGPA: 8.09/10</strong>",
         },
       ],
     },
     { title: "Publications", publications: true },
     {
-      title: "Awards",
+      title: "Research Experience",
       entries: [
         {
-          title: "Most Impactful Project, HackIIIT 2026",
+          title: "Undergraduate Researcher",
+          org: '<a href="https://robotics.iiit.ac.in/">Robotics Research Centre (RRC), IIIT Hyderabad</a>',
+          dates: "Aug 2024 – Present",
+          summary:
+            'Advisor: <a href="https://madhavak-iiith.github.io/">Prof. K. Madhava Krishna</a> &middot; Collaborator: <a href="https://oravus.github.io/">Prof. Sourav Garg</a>',
+        },
+        {
+          title: "Precise Visual Navigation and Robotic Docking",
+          dates: "Ongoing",
+          highlights: [
+            "Investigating vision-based approaches for precise last-mile navigation and goal-relative pose alignment in mobile robots.",
+            "Targeting sub-centimeter translational and sub-degree rotational accuracy under goal-visible conditions, with applications to autonomous charging, vehicle parking, and precision forklift-to-pallet alignment.",
+          ],
+        },
+        {
+          title: '<a href="https://plann3r.github.io/">Plann3r</a> — 3D Foundation Models for Visual Navigation',
+          dates: "CoRL 2026, first author",
+          highlights: [
+            "Led the development of a visual navigation framework leveraging pretrained 3D foundation models for geometry-aware navigation planning.",
+            "Adapted VGGT with a goal-conditioned prediction head to estimate geodesic planning costmaps directly from RGB observations.",
+            "Conducted systematic ablations, baseline comparisons, and navigation experiments on HM3D environments.",
+            "Designed and executed rebuttal experiments addressing single-traversal assumptions, loop closure, retrieval noise, and statistical confidence in evaluation results.",
+            "Led manuscript preparation, experimental evaluation, and the peer-review rebuttal process.",
+          ],
+        },
+        {
+          title: '<a href="https://pixelloop-nav.github.io/">PixelLoop</a> — Loop-Augmented Topological Navigation',
+          dates: "IROS 2026, third author",
+          highlights: [
+            "Co-developed a pixel-level loop-detection pipeline to augment visual topological maps with shortcut connections.",
+            "Extended existing topological navigation methods, including MASt3R-Nav, to improve planning across previously traversed environments.",
+            "Contributed to benchmark evaluations, ablation studies, real-world robotic experiments, and manuscript preparation.",
+          ],
+        },
+        {
+          title: "Deep Learning-Based Visual Servoing",
+          dates: "2024",
+          highlights: [
+            "Investigated learning-based visual servoing approaches, focusing on RTVS and Imagine2Servo.",
+            "Restored existing research implementations and developed an evaluation pipeline to analyze performance across varying viewpoint angles and goal distances.",
+          ],
+        },
+      ],
+    },
+    {
+      title: "Awards &amp; Hackathons",
+      entries: [
+        {
+          title: "Most Impactful Project — HackIIIT 2026",
           org: "IIIT Hyderabad",
           dates: "Feb 2026",
-          summary:
-            "Mess crowd-prediction system using live QR-scan data and ARMA forecasting to recommend visit times; integrated into the official MyIIIT app and used daily by 1000+ students.",
+          highlights: [
+            "Built a mess crowd-prediction system leveraging live QR-scan data and ARMA time-series forecasting.",
+            "Integrated the system into the official MyIIIT application, serving over 1,000 students daily.",
+          ],
         },
         {
-          title: "3rd Place, Lloyds Banking Group Hackathon",
-          org: "Lloyds Banking Group IP&amp;I",
+          title: "Third Place — Lloyds Banking Group Hackathon",
           dates: "Dec 2025",
           summary:
-            "Agentic AI system on Google Cloud that detects and corrects data inconsistencies with a human in the loop.",
+            "Developed an agentic AI system on Google Cloud for identifying and resolving data inconsistencies through human-in-the-loop workflows.",
         },
         {
-          title: "1st Place, Megathon 2025",
+          title: "First Place — Megathon 2025",
           org: "IIIT Hyderabad (Qualcomm-sponsored)",
           dates: "Oct 2025",
           summary:
-            "SnapGen: a prompt-driven Stable Diffusion style-transfer editor, deployed fully on-device on the Qualcomm QIDK NPU.",
+            "Developed SnapGen, a prompt-driven generative image editing application powered by Stable Diffusion, deployed on-device using the Qualcomm QIDK NPU.",
         },
         {
-          title: "2nd Place, Megathon 2024",
+          title: "Second Place — Megathon 2024",
           org: "IIIT Hyderabad (Qualcomm-sponsored)",
           dates: "Oct 2024",
           summary:
-            "Yoga instructor app: on-device human keypoint detection on the Qualcomm QIDK NPU, with real-time pose-correction feedback derived from joint angles.",
+            "Developed an on-device intelligent yoga instructor leveraging human pose estimation and joint-angle analysis for real-time corrective feedback.",
         },
       ],
     },
     {
-      title: "Projects",
+      title: "Selected Projects",
       entries: [
         {
-          title: '<a href="https://github.com/CoderKai9001/PerlinNoiseTerrainGeneration">Perlin Noise Terrain</a>',
-          org: "Computer Graphics",
-          dates: "2026",
-          summary:
-            "Procedural terrain in ModernGL and GLSL: multi-octave Perlin noise evaluated in the vertex shader with analytic normals, Blinn-Phong lighting, hemisphere ambient and fake ambient occlusion.",
-        },
-        {
-          title: '<a href="https://github.com/CoderKai9001/Splatt3r-SFM">Splatt3r-SfM</a>',
-          org: "3D Vision",
+          title: '<a href="https://github.com/CoderKai9001/Splatt3r-SFM">Splatt3r-SfM</a> — Multi-View 3D Gaussian Splatting',
           dates: "2025",
-          summary:
-            "Combined MASt3R-SfM N-view pose estimation with Splatt3r's 2-view Gaussian head, fusing pairwise splats into a single aligned scene for feed-forward novel view synthesis from unposed images.",
+          highlights: [
+            "Extended pairwise feed-forward Gaussian splatting to multi-view scene reconstruction by integrating Splatt3r with MASt3R-SfM.",
+            "Fused pairwise Gaussian predictions into globally aligned scene representations for novel-view synthesis from unposed images.",
+          ],
         },
         {
           title: '<a href="https://github.com/CoderKai9001/NoMaD-RPN">NoMaD Deployment on Pioneer P3DX</a>',
-          org: "Robot Navigation",
           dates: "2025",
-          summary:
-            "Deployed an image-goal navigation model on a Pioneer P3DX over ROS for closed-loop control, optimizing inference for real-time onboard operation.",
+          highlights: [
+            "Deployed a learning-based image-goal navigation policy on a Pioneer P3DX mobile robot using ROS.",
+            "Integrated model inference with closed-loop robot control and optimized onboard inference for real-time operation.",
+          ],
         },
         {
-          title: '<a href="https://github.com/CoderKai9001/ConstructionSiteMonitoringAndroid">Construction Site Safety Hazard Checker</a>',
-          org: "Edge Computer Vision",
-          summary:
-            "Fine-tuned YOLOv11 on an edge device to detect helmet, safety-vest and glove compliance, with an admin dashboard for worker-density monitoring and email hazard alerts.",
-        },
-        {
-          title: "Distributed Network File System",
-          org: "Systems (C)",
-          summary:
-            "Storage servers, a naming server and clients supporting concurrent requests and streaming of text, audio and video over a structured directory system.",
+          title: '<a href="https://github.com/CoderKai9001/ConstructionSiteMonitoringAndroid">Construction Site Safety Monitoring</a>',
+          highlights: [
+            "Fine-tuned YOLOv11 for edge-based detection of personal protective equipment compliance.",
+            "Developed a monitoring dashboard for worker density and automated hazard notifications.",
+          ],
         },
         {
           title: "Ray Tracer in C++",
-          org: "Computer Graphics",
           dates: "2024",
           summary:
-            "Full ray-tracing pipeline with analytic intersection for five primitive types, plus lighting, shading and shadows, rendered via OpenGL.",
+            "Implemented a ray-tracing pipeline featuring analytical ray-object intersections, lighting, shading, and shadows, with OpenGL-based rendering.",
         },
       ],
     },
     {
-      title: "Skills",
+      title: "Technical Skills",
       skills: [
-        { name: "Languages", items: "Python, C, C++, JavaScript, TypeScript, SQL" },
-        {
-          name: "Frameworks",
-          items: "PyTorch, TensorFlow, scikit-learn, React, Next.js, Node.js, Flask, FastAPI",
-        },
-        { name: "Tools", items: "Docker, ROS, Git, OpenGL, NumPy, Pandas, SSH" },
-        {
-          name: "Research areas",
-          items:
-            "Visual navigation, 3D vision, visual place recognition, Gaussian splatting, robot planning",
-        },
+        { name: "Programming", items: "Python, C++, Bash" },
+        { name: "Machine Learning", items: "PyTorch, deep learning, transformers, computer vision" },
+        { name: "Robotics", items: "ROS, visual navigation, motion planning, visual servoing" },
+        { name: "3D Vision", items: "Multi-view geometry, visual place recognition, Gaussian splatting" },
+        { name: "Tools", items: "Linux, Git, Docker, OpenGL" },
       ],
     },
   ],

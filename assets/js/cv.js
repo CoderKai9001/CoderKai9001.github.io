@@ -35,6 +35,7 @@
       let content = "";
       if (s.publications) content = '<ol class="pub-list" data-publications></ol>';
       else if (s.skills) content = skills(s.skills);
+      else if (s.summary) content = `<p class="cv-summary">${s.summary}</p>`;
       else content = (s.entries || []).map(entry).join("");
       return `<section class="cv-section">
         <h2 class="section-title">${s.title}</h2>
