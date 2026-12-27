@@ -336,7 +336,7 @@ h3 {
 
 .intro {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-columns: 216px minmax(0, 1fr);
   gap: 56px;
   align-items: start;
   padding-block: 56px 48px;
@@ -344,6 +344,7 @@ h3 {
 
 .portrait {
   position: relative;
+  max-width: 280px;
   margin: 0 8px 0 0;
 }
 
@@ -826,7 +827,7 @@ img.project-img {
   }
 
   .portrait {
-    max-width: 220px;
+    max-width: 192px;
   }
 
   .wordmark {
