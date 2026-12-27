@@ -707,6 +707,10 @@ img.project-img {
   image-rendering: auto;
 }
 
+:is(#perlin-terrain, #sdf-engine) .project-img {
+  max-width: 440px;
+}
+
 .project-text p,
 .project-text ul {
   margin: 0 0 0.7em;

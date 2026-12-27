@@ -1,8 +1,6 @@
 (function () {
   "use strict";
 
-  const preview = document.querySelector(".project-preview img");
-  const link = preview.previousElementSibling;
   const offset = 16;
   const margin = 8;
 
@@ -13,6 +11,7 @@
   function followPointer(event) {
     if (event.pointerType === "touch") return;
 
+    const preview = event.currentTarget.nextElementSibling;
     preview.classList.add("is-following");
     const width = preview.offsetWidth;
     const height = preview.offsetHeight;
@@ -30,12 +29,15 @@
     preview.style.setProperty("--preview-top", `${keepInViewport(top, height, viewport.clientHeight)}px`);
   }
 
-  function stopFollowing() {
-    preview.classList.remove("is-following");
+  function stopFollowing(event) {
+    event.currentTarget.nextElementSibling.classList.remove("is-following");
   }
 
-  link.addEventListener("pointerenter", followPointer);
-  link.addEventListener("pointermove", followPointer);
-  link.addEventListener("pointerleave", stopFollowing);
-  link.addEventListener("pointercancel", stopFollowing);
+  document.querySelectorAll(".project-preview a + img").forEach((preview) => {
+    const link = preview.previousElementSibling;
+    link.addEventListener("pointerenter", followPointer);
+    link.addEventListener("pointermove", followPointer);
+    link.addEventListener("pointerleave", stopFollowing);
+    link.addEventListener("pointercancel", stopFollowing);
+  });
 })();

@@ -137,19 +137,21 @@ window.PROJECTS = [
     ],
   },
   {
-    id: "distributed-nfs",
-    title: "Distributed Network File System",
+    id: "sdf-engine",
+    title: "sdf-engine",
     category: "systems",
     importance: 2,
-    description: "Storage servers, a naming server and concurrent clients, in C",
+    description: "An interactive signed distance field engine built with Python, ModernGL, and GLSL",
+    img: "assets/img/projects/sdf-demo.gif",
+    imgDither: false,
     body: `
-      <p>A distributed file system written from scratch in <strong>C</strong>, with three
-      components: <strong>storage servers</strong> that hold the data, a <strong>naming
-      server</strong> that resolves paths to the server holding them, and
-      <strong>clients</strong>.</p>
-      <p>It handles <strong>concurrent requests</strong> from multiple clients and supports
-      <strong>streaming</strong> of text, audio and video, over a structured directory system
-      with the concurrency control to keep it consistent under simultaneous access.</p>`,
+      <p>An interactive editor for dynamic <strong>signed distance fields (SDFs)</strong>.
+      You can add, move, and combine primitives such as spheres, boxes, and toruses
+      while the scene updates live.</p>
+      <p>The renderer uses <strong>GPU ray marching</strong> and a sparse brick cache
+      that rebuilds incrementally as shapes move or change. A brute-force reference
+      renderer and debug views make it possible to compare rendering behavior.</p>`,
+    links: [{ label: "Code", href: "https://github.com/CoderKai9001/sdf-engine" }],
   },
   {
     id: "ray-tracer",
