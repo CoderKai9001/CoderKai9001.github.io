@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Pixelify+Sans:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
     />
     <link rel="stylesheet" href="assets/css/style.css" />
     <script src="assets/js/theme.js"></script>
@@ -32,19 +32,17 @@
             data-focus="0.38 0.24"
             data-contrast="1.1"
             data-brightness="-0.18"
+            data-original="true"
             data-toggle
             role="button"
             tabindex="0"
             aria-pressed="false"
-            aria-label="Portrait of Aditya Vadali (click to toggle dithering)"
-            title="Click to see the original photo"
+            aria-label="Dither portrait of Aditya Vadali"
+            title="Toggle portrait dithering"
           ></canvas>
         </figure>
 
         <div class="intro-text">
-          <p class="eyebrow">
-            Undergraduate Researcher &middot; Robotics Research Center &middot; IIIT Hyderabad
-          </p>
           <h1>Aditya Vadali</h1>
           <p>
             I'm <strong>Aditya</strong>, an undergraduate researcher at the
@@ -59,9 +57,11 @@
             working on robot perception, 3D vision and navigation, and I'm excited to explore
             further.
           </p>
-          <p>
+          <p class="project-preview">
             My latest hobby is graphics programming. Check out my
-            <a href="projects.html#perlin-terrain">procedural terrain generator</a> and my other
+            <a href="projects.html#perlin-terrain">procedural terrain generator</a>
+            <img src="assets/img/projects/perlin-terrain.png" alt="" width="1129" height="728" decoding="async" />
+            and my other
             <a href="projects.html">projects</a>!
           </p>
           <p class="interests">
@@ -95,6 +95,7 @@
     <script src="assets/js/layout.js"></script>
     <script src="assets/js/news.js"></script>
     <script src="assets/js/publications.js"></script>
+    <script src="assets/js/project-preview.js"></script>
     <script src="assets/js/dither.js"></script>
   </body>
 </html>

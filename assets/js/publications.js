@@ -8,10 +8,15 @@
 
   const pubs = window.PUBLICATIONS || [];
   const aliases = (window.SITE && window.SITE.authorAliases) || [];
+  const authorLinks = window.PUBLICATION_AUTHOR_LINKS || {};
 
   function authors(list) {
     return list
-      .map((name) => (aliases.includes(name) ? `<strong>${name}</strong>` : name))
+      .map((name) => {
+        const href = authorLinks[name];
+        const label = href ? `<a href="${href.replaceAll("&", "&amp;")}">${name}</a>` : name;
+        return aliases.includes(name) ? `<strong>${label}</strong>` : label;
+      })
       .join(", ");
   }
 

@@ -24,7 +24,7 @@
       .join("");
 
     header.innerHTML = `
-      <canvas class="banner" data-dither="waves" data-scale="3" aria-hidden="true"></canvas>
+      <canvas class="banner" data-dither="eddies" data-scale="3" aria-hidden="true"></canvas>
       <div class="container header-row">
         <a class="wordmark" href="index.html">${SITE.name}</a>
         <nav class="site-nav" aria-label="Main"><ul>${nav}</ul></nav>

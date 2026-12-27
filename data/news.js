@@ -8,9 +8,14 @@
  */
 window.NEWS = [
   {
+    date: "2026-11",
+    tag: "talk",
+    text: 'I presented <a href="https://plann3r.github.io/">Plann3r: Predicting Planning Costs Grounded in 3D</a> at <strong>CoRL 2026</strong> in Austin, TX.',
+  },
+  {
     date: "2026-09-05", // TODO: set to the actual acceptance date
     tag: "paper",
-    text: '<a href="https://plann3r.github.io/">Plann3r: Predicting Planning Costs Grounded in 3D</a> was accepted at <strong>CoRL 2026</strong>! I’ll be presenting it in person in Austin, TX (Nov 9–12).',
+    text: '<a href="https://plann3r.github.io/">Plann3r: Predicting Planning Costs Grounded in 3D</a> was accepted at <strong>CoRL 2026</strong>!',
   },
   {
     date: "2026-06-30", // TODO: set to the actual acceptance date

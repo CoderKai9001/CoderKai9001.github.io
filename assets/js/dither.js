@@ -7,7 +7,7 @@
  *   data-dither="image"        dithers data-src; falls back to a placeholder
  *                              portrait if the image is missing
  *   data-dither="placeholder"  placeholder portrait only
- *   data-dither="waves"        animated generative pattern (used by the banner)
+ *   data-dither="eddies"       animated generative pattern (used by the banner)
  *
  * Options:
  *   data-scale       CSS pixels per dither pixel (default 2; larger = chunkier)
@@ -17,6 +17,7 @@
  *   data-zoom        crop in on images, default 1
  *   data-focus       "x y" point of the image (0..1) to keep centred, default "0.5 0.5"
  *   data-toggle      clicking the canvas switches between dithered and the original image
+ *   data-original="true"  start with the original image
  */
 (function () {
   "use strict";
@@ -43,26 +44,26 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const darkScheme = window.matchMedia("(prefers-color-scheme: dark)");
 
-  let colors = null;
+  let colors = new WeakMap();
 
-  function readColor(name) {
+  function readColor(style, name) {
     const ctx = document.createElement("canvas").getContext("2d");
-    ctx.fillStyle =
-      getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#000";
+    ctx.fillStyle = style.getPropertyValue(name).trim() || "#000";
     const hex = ctx.fillStyle; // normalised to #rrggbb
     return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   }
 
-  function getColors() {
-    if (!colors) {
-      const paper = readColor("--paper");
-      colors = {
-        dark: readColor("--dither-dark"),
-        light: readColor("--dither-light"),
+  function getColors(element = document.documentElement) {
+    if (!colors.has(element)) {
+      const style = getComputedStyle(element);
+      const paper = readColor(style, "--paper");
+      colors.set(element, {
+        dark: readColor(style, "--dither-dark"),
+        light: readColor(style, "--dither-light"),
         paperIsDark: paper[0] + paper[1] + paper[2] < 384,
-      };
+      });
     }
-    return colors;
+    return colors.get(element);
   }
 
   // ---- quantisation -------------------------------------------------------
@@ -103,7 +104,7 @@
   }
 
   function paint(canvas, bits, w, h) {
-    const { dark, light } = getColors();
+    const { dark, light } = getColors(canvas);
     canvas.width = w;
     canvas.height = h;
     const ctx = canvas.getContext("2d");
@@ -173,19 +174,20 @@
     ctx.fill();
   }
 
-  function waves(w, h, t) {
+  function eddies(w, h, t) {
     const invert = getColors().paperIsDark;
+    const phase = t * 0.75;
     const lum = new Float32Array(w * h);
     for (let y = 0; y < h; y++) {
+      const v = y / h;
       for (let x = 0; x < w; x++) {
-        const u = x * 0.045;
-        const v = y * 0.09;
-        const f =
-          Math.sin(u + t * 0.5 + Math.sin(v * 0.8 + t * 0.3) * 1.5) +
-          Math.sin(u * 0.37 - v * 1.3 - t * 0.4);
-        // Fade towards the paper colour at the bottom edge.
-        const l = 0.42 + f * 0.2 + (y / h) * 0.45;
-        lum[y * w + x] = invert ? 1 - l : l;
+        const u = x / w;
+        const rise = v + 0.19 * Math.sin(phase * 0.94 + u * 8);
+        const flow = u * 26 + Math.sin(rise * 6 + phase * 0.28) * 1.7;
+        const curl = Math.sin(flow) * Math.cos(rise * 5 + u * 8);
+        const wave = Math.sin(rise * 13 + curl * (2.5 + Math.sin(phase * 0.68))) + curl * 0.55;
+        const value = 0.48 + wave * 0.23 + v * 0.23;
+        lum[y * w + x] = invert ? 1 - value : value;
       }
     }
     return lum;
@@ -196,7 +198,7 @@
   const images = new Map(); // canvas -> loaded HTMLImageElement
   const ready = new WeakSet(); // canvases whose source is settled
   const canvases = Array.from(document.querySelectorAll("canvas[data-dither]"));
-  const animated = canvases.filter((c) => c.dataset.dither === "waves");
+  const animated = canvases.filter((c) => c.dataset.dither === "eddies");
   const start = performance.now();
 
   function size(canvas) {
@@ -248,8 +250,9 @@
     let lum;
     let algo = canvas.dataset.algo;
 
-    if (mode === "waves") {
-      lum = waves(w, h, (performance.now() - start) / 1000);
+    if (mode === "eddies") {
+      const t = reduceMotion.matches ? 0 : (performance.now() - start) / 1000;
+      lum = eddies(w, h, t);
       algo = algo || "bayer";
     } else {
       const src = document.createElement("canvas");
@@ -310,7 +313,7 @@
       const toggle = () => {
         const original = canvas.dataset.original !== "true";
         canvas.dataset.original = String(original);
-        canvas.setAttribute("aria-pressed", String(original));
+        canvas.setAttribute("aria-pressed", String(!original));
         render(canvas);
       };
       canvas.addEventListener("click", toggle);
@@ -337,7 +340,7 @@
 
   // Re-colour when the theme changes.
   const recolour = () => {
-    colors = null;
+    colors = new WeakMap();
     renderAll();
   };
   document.addEventListener("themechange", recolour);

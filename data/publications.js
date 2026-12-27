@@ -8,6 +8,18 @@
  *   thumb (optional image; also the video poster), video (optional looping clip)
  * Thumbnails show wherever the list has data-thumbs (home and Publications pages).
  */
+window.PUBLICATION_AUTHOR_LINKS = {
+  "K. Pandya": "https://mostlykiguess.github.io/",
+  "N. Chandna": "https://scholar.google.com/citations?user=DFsD60gAAAAJ&hl=en",
+  "R. Jayanti": "https://rjeye.github.io/",
+  "V. Garg": "https://vanshg1729.github.io/",
+  "F. Dayoub": "https://ferasdayoub.com/",
+  "D. Craggs": "https://scholar.google.com/citations?user=M0mOedsAAAAJ&hl=en",
+  "S. Chittawar": "https://sarthakchittawar.github.io/",
+  "S. Garg": "https://oravus.github.io/",
+  "K. M. Krishna": "https://madhavak-iiith.github.io/",
+};
+
 window.PUBLICATIONS = [
   {
     title: "Plann3r: Predicting Planning Costs Grounded in 3D",
@@ -24,9 +36,11 @@ window.PUBLICATIONS = [
     venue: "Conference on Robot Learning (CoRL)",
     short: "CoRL 2026",
     year: 2026,
-    note: "First author. Presenting in person in Austin, TX (Nov 9–12, 2026).",
-    // TODO: add arXiv / code / PDF links once public.
-    links: [{ label: "Project page", href: "https://plann3r.github.io/" }],
+    note: "Presented in person at CoRL 2026 in Austin, TX.",
+    links: [
+      { label: "Project page", href: "https://plann3r.github.io/" },
+      { label: "arXiv", href: "https://arxiv.org/abs/2612.24826v1" },
+    ],
     thumb: "assets/img/pubs/plann3r-poster.jpg",
     video: "assets/img/pubs/plann3r.mp4",
   },
@@ -44,8 +58,10 @@ window.PUBLICATIONS = [
     venue: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
     short: "IROS 2026",
     year: 2026,
-    // TODO: add the arXiv link once the ID is verified.
-    links: [{ label: "Project page", href: "https://pixelloop-nav.github.io/" }],
+    links: [
+      { label: "Project page", href: "https://pixelloop-nav.github.io/" },
+      { label: "arXiv", href: "https://arxiv.org/abs/2607.12811" },
+    ],
     thumb: "assets/img/pubs/pixelloop.jpg",
   },
 ];

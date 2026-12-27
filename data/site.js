@@ -24,9 +24,10 @@ window.SITE = {
   links: [
     { label: "Email", href: "mailto:moulichandra4321@gmail.com" },
     { label: "GitHub", href: "https://github.com/CoderKai9001" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/aditya-chandramouli-vadali-180131289/" },
+    { label: "X", href: "https://x.com/aditya_vadali42" },
     { label: "CV (PDF)", href: "assets/pdf/Aditya_Vadali_CV.pdf" },
     // TODO: add once available.
     // { label: "Scholar", href: "https://scholar.google.com/citations?user=XXXXXXXXXXXX" },
-    // { label: "LinkedIn", href: "https://www.linkedin.com/in/aditya-vadali" },
   ],
 };
